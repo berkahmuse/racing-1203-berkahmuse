@@ -25,5 +25,6 @@ const caps = {
   game_path_max_bytes: 1000,
 };
 
-writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('Desert Canyon Rally handed in: game/, screenshots/, dossier.json');
+const dossier = buildDossier(out, caps);
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log(`Desert Canyon Rally handed in: game/, screenshots/, dossier.json (${dossier.length} bytes)`);
