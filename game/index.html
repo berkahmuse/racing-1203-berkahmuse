@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desert Canyon Rally</title>
+<style>
+  html,body{margin:0;height:100%;background:#1d1208;overflow:hidden;font-family:Verdana,Geneva,sans-serif}
+  #wrap{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:absolute;inset:0;pointer-events:none;color:#fff8ec;text-shadow:0 2px 6px rgba(60,25,0,.65)}
+  .panel{position:absolute;background:rgba(43,22,8,.72);border:2px solid rgba(255,214,150,.75);border-radius:14px;padding:10px 14px}
+  #racePanel{top:16px;left:16px;min-width:210px}
+  #racePanel h1{font-size:21px;margin:0 0 4px;letter-spacing:.04em;color:#ffd98a}
+  #lapLine{font-size:26px;font-weight:900}
+  #timeLine,#bestLine,#posLine{font-size:15px;font-weight:700;margin-top:2px}
+  #speedPanel{right:16px;bottom:16px;text-align:right;min-width:150px}
+  #speedValue{font-size:44px;font-weight:900;line-height:1;color:#fff}
+  #speedUnit{font-size:14px;font-weight:800;letter-spacing:.18em;color:#ffd98a}
+  #boostBar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:8px;overflow:hidden}
+  #boostFill{height:100%;width:0%;background:linear-gradient(90deg,#ff9d2e,#ffe45e)}
+  #checkpointPanel{top:16px;right:16px;text-align:right;font-weight:900;font-size:17px}
+  #message{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:54px;font-weight:900;letter-spacing:.03em;color:#fff3d6;text-align:center;white-space:nowrap}
+  #subMessage{position:absolute;left:50%;top:calc(18% + 68px);transform:translateX(-50%);font-size:19px;font-weight:800;color:#ffe2ae;text-align:center;white-space:nowrap}
+  #controls{left:16px;bottom:16px;font-size:13px;font-weight:700;line-height:1.55}
+  #minimapPanel{right:16px;top:92px;padding:8px}
+  button{pointer-events:auto;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:900;background:#ffb340;color:#3a1c05;font-size:15px}
+  button:hover{background:#ffc96b}
+  #startBtn{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gameCanvas" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div class="panel" id="racePanel">
+      <h1>DESERT CANYON RALLY</h1>
+      <div id="lapLine">LAP 1 / 3</div>
+      <div id="posLine">POSITION 4 / 4</div>
+      <div id="timeLine">TIME 0:00.00</div>
+      <div id="bestLine">BEST LAP --:--.--</div>
+      <button id="startBtn" type="button">START RACE</button>
+    </div>
+    <div class="panel" id="checkpointPanel">CHECKPOINT 1 / 6<br><span id="nextHint">Follow the gold arrow</span></div>
+    <div class="panel" id="minimapPanel"><canvas id="minimap" width="190" height="130"></canvas></div>
+    <div id="message">DESERT CANYON RALLY</div>
+    <div id="subMessage">Dust, boost pads and six checkpoints a lap</div>
+    <div class="panel" id="controls">W / ↑ accelerate &nbsp; S / ↓ brake<br>A D / ← → steer &nbsp; SPACE handbrake<br>Mouse hold: steer toward pointer &nbsp; R restart</div>
+    <div class="panel" id="speedPanel">
+      <div id="speedValue">0</div><div id="speedUnit">KM/H</div>
+      <div id="boostBar"><div id="boostFill"></div></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
